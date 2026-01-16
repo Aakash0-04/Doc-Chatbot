@@ -1,0 +1,349 @@
+/* ===== DARK-MODE BASE ===== */
+:root {
+    --bg-dark: #121212;
+    --surface: #1e1e1e;
+    --primary: #bb86fc;
+    --secondary: #03dac6;
+    --text: #e1e1e1;
+    --muted: #888;
+    --success: #4caf50;
+    --error: #cf6679;
+    --radius: 12px;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    background: var(--bg-dark);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+  }
+  
+  .header {
+    background: linear-gradient(90deg, #3700b3, #6200ea);
+    color: #fff;
+    padding: 30px;
+    text-align: center;
+  }
+  
+  .header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+  
+  .subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+  }
+  
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    padding: 30px;
+  }
+  
+  .card {
+    background: #252525;
+    border: 1px solid #333;
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-bottom: 20px;
+  }
+  
+  .card h2 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .input-group {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+  }
+  
+  input[type="text"] {
+    flex: 1;
+    background: #1e1e1e;
+    color: var(--text);
+    border: 2px solid #333;
+    border-radius: var(--radius);
+    padding: 15px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+  }
+  
+  input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(187, 134, 252, 0.2);
+  }
+  
+  .btn-primary {
+    background: var(--primary);
+    color: #000;
+    border: none;
+    padding: 15px 25px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s, transform 0.2s;
+  }
+  
+  .btn-primary:hover {
+    background: #9d67e0;
+    transform: translateY(-2px);
+  }
+  
+  .btn-primary:disabled {
+    background: #444;
+    cursor: not-allowed;
+  }
+  
+  .status {
+    padding: 12px;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 0.9rem;
+  }
+  
+  .status.success {
+    background: #1b5e20;
+    color: #a5d6a7;
+    border: 1px solid var(--success);
+  }
+  
+  .status.error {
+    background: #8e0000;
+    color: #ffcdd2;
+    border: 1px solid var(--error);
+  }
+  
+  .tip {
+    background: #1e3a05;
+    border: 1px solid #8bc34a;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d4e157;
+  }
+  
+  .steps {
+    padding-left: 20px;
+    margin: 15px 0;
+  }
+  
+  .steps li {
+    margin-bottom: 10px;
+    padding-left: 10px;
+  }
+  
+  .free-badge {
+    background: linear-gradient(90deg, #018786, #02a8a8);
+    color: #000;
+    padding: 12px 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    font-weight: 600;
+  }
+  
+  .chat-card {
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .btn-small {
+    background: #444;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+  }
+  
+  .message {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .message .avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  
+  .message.bot .avatar {
+    background: #03dac6;
+  }
+  
+  .message.user .avatar {
+    background: var(--secondary);
+  }
+  
+  .message .content {
+    flex: 1;
+  }
+  
+  .message.bot .content p {
+    background: #2c2c2c;
+    padding: 15px;
+    border-radius: 15px;
+    border-top-left-radius: 0;
+    color: var(--text);
+  }
+  
+  .message.user .content p {
+    background: var(--primary);
+    color: #000;
+    padding: 15px;
+    border-radius: 15px;
+    border-top-right-radius: 0;
+  }
+  
+  .hint {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .sections {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #292929;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--secondary);
+  }
+  
+  .chat-input {
+    border-top: 2px solid #333;
+    padding-top: 20px;
+  }
+  
+  .input-wrapper {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .btn-send {
+    background: var(--secondary);
+    color: #000;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  
+  .btn-send:hover {
+    background: #029e8f;
+  }
+  
+  kbd {
+    background: #222;
+    color: var(--text);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+  }
+  
+  .footer {
+    background: #0a0a0a;
+    color: var(--muted);
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+  }
+  
+  .footer .copyright {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    opacity: 0.8;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .main {
+      grid-template-columns: 1fr;
+    }
+    .header h1 {
+      font-size: 2rem;
+    }
+    .card {
+      padding: 20px;
+    }
+  }

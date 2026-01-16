@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FREE Document Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-robot"></i> FREE Document Chatbot</h1>
+            <p class="subtitle">100% Free • No Credit Card • No Limits</p>
+        </div>
+        
+        <div class="main">
+            <div class="left-panel">
+                <div class="card">
+                    <h2><i class="fas fa-cloud-download-alt"></i> 1. Load Google Doc</h2>
+                    <p>Share your Google Doc publicly, then paste the link:</p>
+                    
+                    <div class="input-group">
+                        <input type="text" id="docUrl" 
+                               placeholder="https://docs.google.com/document/d/...">
+                        <button id="loadBtn" class="btn-primary">
+                            <i class="fas fa-download"></i> Load Document
+                        </button>
+                    </div>
+                    
+                    <div id="status" class="status"></div>
+                    
+                    <div class="tip">
+                        <i class="fas fa-lightbulb"></i>
+                        <strong>Tip:</strong> Click "Share" → "Anyone with link" → Copy link
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2><i class="fas fa-info-circle"></i> How It Works</h2>
+                    <ol class="steps">
+                        <li>Share Google Doc publicly</li>
+                        <li>Paste link above and click Load</li>
+                        <li>AI reads and understands the document</li>
+                        <li>Ask any question about the content</li>
+                        <li>Get answers with citations</li>
+                    </ol>
+                    
+                    <div class="free-badge">
+                        <i class="fas fa-check-circle"></i>
+                        <span>100% FREE - No hidden costs</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <div class="card chat-card">
+                    <div class="chat-header">
+                        <h2><i class="fas fa-comments"></i> 2. Ask Questions</h2>
+                        <button id="clearBtn" class="btn-small">
+                            <i class="fas fa-trash"></i> Clear Chat
+                        </button>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">
+                            <div class="avatar">🤖</div>
+                            <div class="content">
+                                <p>Hello! I'm your FREE document assistant. Load a Google Doc first, then ask me anything about its content!</p>
+                                <div class="hint">
+                                    <i class="fas fa-bolt"></i>
+                                    Powered by Groq + Llama 3 (100% Free)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <div class="input-wrapper">
+                            <input type="text" id="question" 
+                                   placeholder="Type your question here..." 
+                                   disabled>
+                            <button id="askBtn" class="btn-send" disabled>
+                                <i class="fas fa-paper-plane"></i> Send
+                            </button>
+                        </div>
+                        <div class="hint">
+                            Press <kbd>Enter</kbd> to send • Questions are FREE
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>
+                <i class="fas fa-code"></i> Built with Flask • 
+                <i class="fas fa-brain"></i> Llama 3 via Groq (Free) • 
+                <i class="fas fa-database"></i> ChromaDB
+            </p>
+            <p class="copyright">No API costs • No credit card needed • 100% Open Source</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
