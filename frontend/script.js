@@ -1,6 +1,12 @@
 class FreeChatbot {
     constructor() {
-        this.backendUrl = 'http://localhost:5000';
+        // ✅ This automatically works for both localhost and Render
+        this.backendUrl = window.location.protocol === 'file:' ? 
+            'http://localhost:5000' : '';  // If opened as file (local), use localhost, otherwise relative URL
+        
+        // Alternative: Simple relative URL (works on Render and when served by Flask)
+        // this.backendUrl = '';  // Just use empty string
+        
         this.setupEventListeners();
     }
     
@@ -48,6 +54,7 @@ class FreeChatbot {
         document.getElementById('loadBtn').disabled = true;
         
         try {
+            // ✅ Using relative path - will work on Render
             const response = await fetch(`${this.backendUrl}/load`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -73,7 +80,7 @@ class FreeChatbot {
                 this.showStatus(`❌ Error: ${data.error}`, 'error');
             }
         } catch (error) {
-            this.showStatus('❌ Cannot connect to server. Make sure backend is running.', 'error');
+            this.showStatus(`❌ Cannot connect to server. ${error.message}`, 'error');
             console.error('Error:', error);
         } finally {
             document.getElementById('loadBtn').disabled = false;
@@ -94,6 +101,7 @@ class FreeChatbot {
         const typingId = this.showTyping();
         
         try {
+            // ✅ Using relative path - will work on Render
             const response = await fetch(`${this.backendUrl}/ask`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -115,7 +123,7 @@ class FreeChatbot {
             }
         } catch (error) {
             this.removeTyping(typingId);
-            this.addMessage('❌ Network error. Check if backend is running on port 5000.', 'bot');
+            this.addMessage('❌ Network error. Please try again.', 'bot');
         }
     }
     

@@ -1,5 +1,5 @@
 # TENSORFLOW VERSION - NO PYTORCH, NO GROQ PACKAGE ISSUES
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import os
 from dotenv import load_dotenv
@@ -20,7 +20,7 @@ if not os.getenv("GROQ_API_KEY"):
     raise RuntimeError("❌ GROQ_API_KEY not found in .env file")
 
 app = Flask(__name__)
-# ✅ SAFE CORS — allows frontend on localhost:8000
+# ✅ SAFE CORS — allows frontend on same domain (Render will serve both)
 CORS(app, resources={r"/*": {"origins": "*"}})
 
 # Initialize components
@@ -31,6 +31,17 @@ tokenizer = None
 model = None
 client = None
 conversation_history = []
+
+# --- Serve Frontend Files ---
+@app.route('/')
+def serve_frontend():
+    """Serve the main frontend HTML file"""
+    return send_from_directory('../Frontend', 'index.html')
+
+@app.route('/<path:filename>')
+def serve_static_files(filename):
+    """Serve static files (JS, CSS) for the frontend"""
+    return send_from_directory('../Frontend', filename)
 
 # --- Google Docs Functions ---
 def get_google_doc_text(doc_url):
@@ -162,7 +173,7 @@ def search_chunks(query, k=3):
     
     return results
 
-# --- Flask Routes ---
+# --- Flask API Routes ---
 @app.route('/load', methods=['POST'])
 def load_document():
     """Load Google Doc into vector store"""
@@ -287,9 +298,5 @@ def health():
     })
 
 if __name__ == '__main__':
-    print("🚀 Starting FREE Document Chatbot...")
-    print("✅ Backend: http://localhost:5000")
-    print("✅ Frontend: Open frontend/index.html in browser")
-    print("✅ Using Groq + Llama 3 (100% FREE)")
-    print("✅ Using OpenAI client (No groq package issues)")
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    port = int(os.environ.get('PORT', 5000))  # Use Render's PORT variable
+    app.run(host='0.0.0.0', port=port, debug=False)  # debug=False for production
